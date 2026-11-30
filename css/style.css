@@ -297,3 +297,39 @@ footer a {
 	color: #FFFFFF;
 	margin: 0 8px;
 }
+
+@media (max-width: 700px) {
+	.bar {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	nav {
+		flex-wrap: wrap;
+		justify-content: center;
+		width: 100%;
+	}
+
+	.hero h1 {
+		font-size: 34px;
+		line-height: 40px;
+	}
+
+	.hero p,
+	.hero input,
+	.two > *,
+	.row > *,
+	input,
+	select,
+	textarea {
+		width: 100%;
+	}
+
+	.card {
+		width: 46%;
+	}
+
+	.box {
+		overflow-x: auto;
+	}
+}
