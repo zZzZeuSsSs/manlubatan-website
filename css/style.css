@@ -13,12 +13,8 @@ body {
 	font: 16px/24px Inter, Arial, sans-serif;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
 	font-family: Poppins, Arial, sans-serif;
-	font-weight: bold;
-	color: #1E293B;
 }
 
 h1 {
@@ -92,7 +88,8 @@ nav a {
 	white-space: nowrap;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.on {
 	background-color: #FFFFFF;
 	color: #0F766E;
 }
@@ -103,8 +100,13 @@ nav a:hover {
 	font-weight: bold;
 }
 
-#nav-login:hover {
+#nav-login:hover,
+#nav-login.on {
 	background-color: #FFFFFF;
+}
+
+[hidden] {
+	display: none !important;
 }
 
 main {
@@ -112,17 +114,17 @@ main {
 }
 
 .page {
-	padding: 24px 10% 40px 10%;
+	padding: 24px 10% 40px;
 }
 
 #p-home {
-	padding: 0 0 40px 0;
+	padding: 0 0 40px;
 }
 
 .hero {
 	background-color: #115E59;
 	color: #FFFFFF;
-	padding: 90px 10% 70px 10%;
+	padding: 90px 10% 70px;
 	margin-bottom: 20px;
 	border-radius: 0 0 24px 24px;
 }
@@ -146,6 +148,12 @@ main {
 
 .hero input {
 	width: 50%;
+	border: 1px solid #FFFFFF;
+	border-radius: 20px;
+}
+
+.hero select {
+	width: 18%;
 	border: 1px solid #FFFFFF;
 	border-radius: 20px;
 }
@@ -196,14 +204,17 @@ main {
 	color: #0F766E;
 }
 
+.btn.s {
+	width: auto;
+	padding: 0 16px;
+}
+
 .btn:disabled {
 	opacity: 0.5;
 	cursor: not-allowed;
 }
 
-input,
-select,
-textarea {
+input, select, textarea {
 	width: 90%;
 	padding: 8px;
 	border: 1px solid #94A3B8;
@@ -217,7 +228,7 @@ label {
 	display: block;
 	font-size: 14px;
 	font-weight: bold;
-	margin: 12px 0 4px 0;
+	margin: 12px 0 4px;
 }
 
 .box {
@@ -241,6 +252,17 @@ label {
 	border-top: 1px solid #CBD5E1;
 }
 
+.right {
+	float: right;
+	font-weight: bold;
+}
+
+.off {
+	color: #B91C1C;
+	font-size: 13px;
+	font-weight: bold;
+}
+
 .two > * {
 	display: inline-block;
 	vertical-align: top;
@@ -262,9 +284,24 @@ label {
 .card {
 	display: inline-block;
 	position: relative;
-	width: 220px;
+	width: 250px;
 	margin: 0 12px 12px 0;
 	vertical-align: top;
+	background-color: #FFFFFF;
+	border: 1px solid #CBD5E1;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.card:hover {
+	border-color: #0F766E;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.tile {
+	background-color: #E2E8F0;
+	border-bottom: 1px solid #CBD5E1;
 }
 
 .tile img {
@@ -274,14 +311,69 @@ label {
 	object-fit: cover;
 }
 
+.card-body {
+	padding: 12px;
+}
+
+.card-price {
+	font-weight: bold;
+	font-size: 18px;
+	margin-bottom: 6px;
+}
+
+.timer {
+	display: inline-block;
+	padding: 2px 10px;
+	margin-bottom: 8px;
+	border-radius: 20px;
+	background-color: #FFF1E6;
+	color: #C2410C;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.timer.urgent {
+	background-color: #FEE2E2;
+	color: #B91C1C;
+}
+
+.timer.ended {
+	background-color: #E2E8F0;
+	color: #64748B;
+}
+
 .styled-table {
 	width: 100%;
 	border-collapse: collapse;
 	text-align: left;
 }
 
+.styled-table th,
+.styled-table td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #545d5d;
+}
+
+.styled-table th {
+	background-color: #F1F5F9;
+	color: #64748B;
+	font-size: 14px;
+}
+
+.styled-table td:nth-child(2) {
+	font-weight: bold;
+	color: #0F766E;
+}
+
+.styled-table tbody tr:hover {
+	background-color: #F8FAFC;
+}
+
+.styled-table .btn {
+	margin: 0;
+}
+
 footer {
-	flex-shrink: 0;
 	padding: 14px 10%;
 	background-color: #1E293B;
 	color: #CBD5E1;
@@ -299,14 +391,12 @@ footer a {
 }
 
 @media (max-width: 700px) {
-	.bar {
+	.bar, nav {
 		flex-wrap: wrap;
 		justify-content: center;
 	}
 
 	nav {
-		flex-wrap: wrap;
-		justify-content: center;
 		width: 100%;
 	}
 
@@ -315,13 +405,9 @@ footer a {
 		line-height: 40px;
 	}
 
-	.hero p,
-	.hero input,
-	.two > *,
-	.row > *,
-	input,
-	select,
-	textarea {
+	.hero p, .hero input, .hero select,
+	.two > *, .row > *,
+	input, select, textarea {
 		width: 100%;
 	}
 

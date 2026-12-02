@@ -15,11 +15,11 @@
 			<img src="images/logo.png" alt="Yuetian Trading logo">
 			Yuetian Trading
 		</a>
-		<nav>
-			<a href="#home" onclick="showPage('home')">Home</a>
-			<a href="#orders" onclick="showPage('orders')">Buy Orders</a>
-			<a href="#sell" onclick="showPage('sell')">Sell</a>
-			<a href="#dash" onclick="showPage('dash')">My Dashboard</a>
+		<nav id="nav">
+			<a href="#home" id="nav-home" onclick="showPage('home')">Home</a>
+			<a href="#orders" id="nav-orders" onclick="showPage('orders')">Buy Orders</a>
+			<a href="#sell" id="nav-sell" onclick="showPage('sell')">Sell</a>
+			<a href="#dash" id="nav-dash" onclick="showPage('dash')">My Dashboard</a>
 			<a href="#login" id="nav-login" onclick="authClick()">Login / Register</a>
 		</nav>
 	</div>
@@ -31,20 +31,27 @@
 		<div class="hero">
 			<h1>BE THE NEXT BIG TRADE.</h1>
 			<p>Sell it, bid on it, or ask for it.</p>
-			<form>
-				<input placeholder="Search items" aria-label="Search items">
+			<form onsubmit="return false">
+				<input id="f-q" placeholder="Search items" aria-label="Search items">
+				<select id="f-type" aria-label="Filter">
+					<option value="all">All</option>
+					<option value="auction">Auction</option>
+					<option value="buy">Buy order</option>
+					<option value="featured">Featured item</option>
+				</select>
 				<button class="btn o">Search</button>
 			</form>
 		</div>
 
-		<div class="section-header"><h2>Auctions</h2></div>
-		<div class="grid">
+		<div class="section-header" data-type="auction"><h2>Auctions</h2></div>
+		<div class="grid" id="grid-auc" data-type="auction">
 			<div class="card">
 				<div class="tile"><img src="images/mouse.png" alt="Gaming Mouse"></div>
 				<div class="card-body">
 					<h3>Gaming Mouse</h3>
 					<p class="card-price">₱500</p>
-					<p class="mut">Seller: Rico</p>
+					<p class="timer" data-sec="120"></p>
+					<p class="mut">Seller: Rico | Used</p>
 					<button class="btn o">Bid +₱50</button>
 					<button class="btn g">Message</button>
 				</div>
@@ -54,14 +61,25 @@
 				<div class="card-body">
 					<h3>Wooden Chess Set</h3>
 					<p class="card-price">₱800</p>
-					<p class="mut">Your listing</p>
+					<p class="timer" data-sec="300"></p>
+					<p class="mut">Your listing | Used</p>
+					<button class="btn g">Cancel</button>
+				</div>
+			</div>
+			<div class="card" id="new-auc" hidden>
+				<div class="tile"><img alt="Vintage Camera"></div>
+				<div class="card-body">
+					<h3>Vintage Camera</h3>
+					<p class="card-price">₱1,200</p>
+					<p class="timer" id="new-timer" data-sec="300"></p>
+					<p class="mut">Your listing | Used</p>
 					<button class="btn g">Cancel</button>
 				</div>
 			</div>
 		</div>
 
-		<div class="section-header"><h2>Latest Buy Orders</h2><a href="#orders" onclick="showPage('orders')">All requests</a></div>
-		<div class="box">
+		<div class="section-header" data-type="buy"><h2>Latest Buy Orders</h2><a href="#orders" onclick="showPage('orders')">All requests</a></div>
+		<div class="box" data-type="buy">
 			<table class="styled-table">
 				<thead>
 					<tr class="thead">
@@ -78,7 +96,7 @@
 						<td>100</td>
 						<td><button class="btn o">Sell now</button></td>
 					</tr>
-					<tr>
+					<tr class="own">
 						<td>Wax</td>
 						<td>₱15</td>
 						<td>50</td>
@@ -90,24 +108,30 @@
 						<td>200</td>
 						<td><button class="btn o">Sell now</button></td>
 					</tr>
-					<tr>
+					<tr class="own">
 						<td>Conditioner</td>
 						<td>₱15</td>
 						<td>50</td>
+						<td><button class="btn g">Cancel</button></td>
+					</tr>
+					<tr class="own new-row" hidden>
+						<td>Notebook</td>
+						<td>₱20</td>
+						<td>30</td>
 						<td><button class="btn g">Cancel</button></td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
 
-		<div class="section-header"><h2>Featured Items</h2></div>
-		<div class="grid">
+		<div class="section-header" data-type="featured"><h2>Featured Items</h2></div>
+		<div class="grid" id="grid-feat" data-type="featured">
 			<div class="card">
 				<div class="tile"><img src="images/earbuds.png" alt="Wireless Earbuds"></div>
 				<div class="card-body">
 					<h3>Wireless Earbuds</h3>
 					<p class="card-price">₱850</p>
-					<p class="mut">Seller: Maria</p>
+					<p class="mut">Seller: Maria | New</p>
 					<button class="btn o">Buy now</button>
 					<button class="btn g">Message</button>
 				</div>
@@ -117,7 +141,16 @@
 				<div class="card-body">
 					<h3>Study Table Lamp</h3>
 					<p class="card-price">₱520</p>
-					<p class="mut">Your listing</p>
+					<p class="mut">Your listing | New</p>
+					<button class="btn g">Cancel</button>
+				</div>
+			</div>
+			<div class="card" id="new-fix" hidden>
+				<div class="tile"><img alt="Leather Bag"></div>
+				<div class="card-body">
+					<h3>Leather Bag</h3>
+					<p class="card-price">₱950</p>
+					<p class="mut">Your listing | New</p>
 					<button class="btn g">Cancel</button>
 				</div>
 			</div>
@@ -126,7 +159,7 @@
 
 	<section class="page" id="p-orders" hidden>
 		<h1>Buy Orders</h1>
-		<form class="box">
+		<form class="box" id="order-form" onsubmit="return false">
 			<h3>Post a Buy Order</h3>
 			<div class="row">
 				<div><label>Item wanted</label><input name="t" required></div>
@@ -152,7 +185,7 @@
 						<td>100</td>
 						<td><button class="btn o">Sell now</button></td>
 					</tr>
-					<tr>
+					<tr class="own">
 						<td>Wax</td>
 						<td>₱15</td>
 						<td>50</td>
@@ -164,10 +197,16 @@
 						<td>200</td>
 						<td><button class="btn o">Sell now</button></td>
 					</tr>
-					<tr>
+					<tr class="own">
 						<td>Conditioner</td>
 						<td>₱15</td>
 						<td>50</td>
+						<td><button class="btn g">Cancel</button></td>
+					</tr>
+					<tr class="own new-row" hidden>
+						<td>Notebook</td>
+						<td>₱20</td>
+						<td>30</td>
 						<td><button class="btn g">Cancel</button></td>
 					</tr>
 				</tbody>
@@ -177,7 +216,7 @@
 
 	<section class="page" id="p-sell" hidden>
 		<h1>Create a listing</h1>
-		<form class="box">
+		<form class="box" id="sell-form" onsubmit="return false">
 			<div class="two">
 				<div>
 					<label>Listing type</label>
@@ -185,10 +224,13 @@
 					<label>Title</label><input name="t" required maxlength="60">
 					<label>Category</label>
 					<select name="c"><option>Electronics</option><option>Books</option><option>Fashion</option><option>Home</option><option>Crafts</option><option>Collectibles</option><option>Toys</option></select>
+					<label>Condition</label>
+					<select name="cond"><option>New</option><option>Used</option></select>
 				</div>
 				<div>
 					<label>Price / starting price (₱)</label><input name="p" type="number" min="1" required>
 					<label>Description</label><textarea name="x" rows="4" required></textarea>
+					<label>Item photo</label><input name="img" type="file" accept="image/*" required>
 				</div>
 			</div>
 			<p class="mut">Yuetian keeps a 5% commission on completed sales.</p>
@@ -198,43 +240,47 @@
 
 	<section class="page" id="p-dash" hidden>
 		<h1>My Dashboard</h1>
-		<div class="box"><h3>Notifications</h3><p class="mut">Nothing new yet.</p></div>
+		<p class="mut" id="d-name"></p>
+		<div class="box"><h3>Notifications</h3><div id="d-notes"><p class="none mut">Nothing new yet.</p></div></div>
 		<div class="two">
 			<div class="box">
 				<h3>Messages Received</h3>
-				<div>
-					<div class="list-item"><b>Ana</b> <span class="mut">about Study Table Lamp</span><br>Hi! Is this still available?</div>
-					<div class="list-item"><b>Jun</b> <span class="mut">about Wooden Chess Set</span><br>Can you send more photos of the pieces?</div>
-				</div>
+				<div class="list-item"><b>Ana</b> <span class="mut">about Study Table Lamp</span><br>Hi! Is this still available?</div>
+				<div class="list-item"><b>Jun</b> <span class="mut">about Wooden Chess Set</span><br>Can you send more photos of the pieces?</div>
 			</div>
-			<div class="box"><h3>Messages Sent</h3><p class="mut">You have not sent any messages.</p></div>
+			<div class="box"><h3>Messages Sent</h3><div id="d-sent"><p class="none mut">You have not sent any messages.</p></div></div>
 		</div>
 		<div class="two">
 			<div class="box">
 				<h3>My Listings</h3>
-				<div>
-					<div class="list-item"><b>Study Table Lamp</b> <span class="mut">₱520 | Fixed price</span></div>
-					<div class="list-item"><b>Wooden Chess Set</b> <span class="mut">₱800 | Auction</span></div>
+				<div id="d-list">
+					<div class="list-item"><b>Study Table Lamp</b> <span class="mut">₱520 | Fixed price | New</span></div>
+					<div class="list-item"><b>Wooden Chess Set</b> <span class="mut">₱800 | Auction | Used</span></div>
+					<div class="list-item" id="list-auc" hidden><b>Vintage Camera</b> <span class="mut">₱1,200 | Auction | Used</span></div>
+					<div class="list-item" id="list-fix" hidden><b>Leather Bag</b> <span class="mut">₱950 | Fixed price | New</span></div>
 				</div>
 			</div>
-			<div class="box"><h3>My Purchases</h3><p class="mut">You have not bought anything yet.</p></div>
+			<div class="box"><h3>My Purchases</h3><div id="d-buys"><p class="none mut">You have not bought anything yet.</p></div></div>
 		</div>
 		<div class="box"><h3>My Buy Orders</h3>
-			<div class="list-item"><b>Wax</b> x 50 at ₱15</div>
-			<div class="list-item"><b>Conditioner</b> x 50 at ₱15</div>
+			<div id="d-orders">
+				<div class="list-item"><b>Wax</b> x 50 at ₱15</div>
+				<div class="list-item"><b>Conditioner</b> x 50 at ₱15</div>
+				<div class="list-item" id="new-order" hidden><b>Notebook</b> x 30 at ₱20</div>
+			</div>
 		</div>
 	</section>
 
 	<section class="page" id="p-login" hidden>
 		<h1>Login or register</h1>
 		<div class="two">
-			<form class="box">
+			<form class="box" onsubmit="return enter(this.e.value.split('@')[0])">
 				<h3>Login</h3>
 				<label>Email</label><input name="e" type="email" required>
 				<label>Password</label><input name="p" type="password" required>
 				<p><button class="btn">Log in</button></p>
 			</form>
-			<form class="box">
+			<form class="box" onsubmit="return enter(this.n.value)">
 				<h3>Create an account</h3>
 				<label>Name</label><input name="n" required>
 				<label>Email</label><input name="e" type="email" required>
@@ -275,7 +321,7 @@
 		<h1>Terms of use</h1>
 		<p>By using Yuetian you agree to describe items honestly.</p>
 		<p>Sellers pay a 5% commission on completed sales. Prohibited items include anything illegal, counterfeit, or unsafe.</p>
-    	<p>Yuetian may remove listings or accounts that break these rules.</p>
+		<p>Yuetian may remove listings or accounts that break these rules.</p>
 	</section>
 
 	<section class="page" id="p-privacy" hidden>
@@ -286,14 +332,12 @@
 </main>
 
 <footer>
-	<div>
-		<a href="#about" onclick="showPage('about')">About</a>
-		<a href="#faq" onclick="showPage('faq')">FAQ</a>
-		<a href="#safety" onclick="showPage('safety')">Safety Tips</a>
-		<a href="#contact" onclick="showPage('contact')">Contact</a>
-		<a href="#terms" onclick="showPage('terms')">Terms</a>
-		<a href="#privacy" onclick="showPage('privacy')">Privacy</a>
-	</div>
+	<a href="#about" onclick="showPage('about')">About</a>
+	<a href="#faq" onclick="showPage('faq')">FAQ</a>
+	<a href="#safety" onclick="showPage('safety')">Safety Tips</a>
+	<a href="#contact" onclick="showPage('contact')">Contact</a>
+	<a href="#terms" onclick="showPage('terms')">Terms</a>
+	<a href="#privacy" onclick="showPage('privacy')">Privacy</a>
 	<p>© Yuetian Trading Enterprise | 2026</p>
 </footer>
 
