@@ -31,9 +31,9 @@
 		<div class="hero">
 			<h1>BE THE NEXT BIG TRADE.</h1>
 			<p>Sell it, bid on it, or ask for it.</p>
-			<form onsubmit="return false">
-				<input id="f-q" placeholder="Search items" aria-label="Search items">
-				<select id="f-type" aria-label="Filter">
+			<form onsubmit="return search()">
+				<input id="f-q" placeholder="Search items" aria-label="Search items" oninput="search()">
+				<select id="f-type" aria-label="Filter" onchange="search()">
 					<option value="all">All</option>
 					<option value="auction">Auction</option>
 					<option value="buy">Buy order</option>
@@ -52,8 +52,8 @@
 					<p class="card-price">₱500</p>
 					<p class="timer" data-sec="120"></p>
 					<p class="mut">Seller: Rico | Used</p>
-					<button class="btn o">Bid +₱50</button>
-					<button class="btn g">Message</button>
+					<button class="btn o" onclick="bid(this)">Bid +₱50</button>
+					<button class="btn g" onclick="msg(this)">Message</button>
 				</div>
 			</div>
 			<div class="card">
@@ -63,7 +63,7 @@
 					<p class="card-price">₱800</p>
 					<p class="timer" data-sec="300"></p>
 					<p class="mut">Your listing | Used</p>
-					<button class="btn g">Cancel</button>
+					<button class="btn g" onclick="cancel(this)">Cancel</button>
 				</div>
 			</div>
 			<div class="card" id="new-auc" hidden>
@@ -73,7 +73,7 @@
 					<p class="card-price">₱1,200</p>
 					<p class="timer" id="new-timer" data-sec="300"></p>
 					<p class="mut">Your listing | Used</p>
-					<button class="btn g">Cancel</button>
+					<button class="btn g" onclick="cancel(this)">Cancel</button>
 				</div>
 			</div>
 		</div>
@@ -94,31 +94,31 @@
 						<td>Shampoo</td>
 						<td>₱10</td>
 						<td>100</td>
-						<td><button class="btn o">Sell now</button></td>
+						<td><button class="btn o" onclick="sellNow(this)">Sell now</button></td>
 					</tr>
 					<tr class="own">
 						<td>Wax</td>
 						<td>₱15</td>
 						<td>50</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 					<tr>
 						<td>Soap</td>
 						<td>₱5</td>
 						<td>200</td>
-						<td><button class="btn o">Sell now</button></td>
+						<td><button class="btn o" onclick="sellNow(this)">Sell now</button></td>
 					</tr>
 					<tr class="own">
 						<td>Conditioner</td>
 						<td>₱15</td>
 						<td>50</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 					<tr class="own new-row" hidden>
 						<td>Notebook</td>
 						<td>₱20</td>
 						<td>30</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 				</tbody>
 			</table>
@@ -132,8 +132,8 @@
 					<h3>Wireless Earbuds</h3>
 					<p class="card-price">₱850</p>
 					<p class="mut">Seller: Maria | New</p>
-					<button class="btn o">Buy now</button>
-					<button class="btn g">Message</button>
+					<button class="btn o" onclick="buy(this)">Buy now</button>
+					<button class="btn g" onclick="msg(this)">Message</button>
 				</div>
 			</div>
 			<div class="card">
@@ -142,7 +142,7 @@
 					<h3>Study Table Lamp</h3>
 					<p class="card-price">₱520</p>
 					<p class="mut">Your listing | New</p>
-					<button class="btn g">Cancel</button>
+					<button class="btn g" onclick="cancel(this)">Cancel</button>
 				</div>
 			</div>
 			<div class="card" id="new-fix" hidden>
@@ -151,7 +151,7 @@
 					<h3>Leather Bag</h3>
 					<p class="card-price">₱950</p>
 					<p class="mut">Your listing | New</p>
-					<button class="btn g">Cancel</button>
+					<button class="btn g" onclick="cancel(this)">Cancel</button>
 				</div>
 			</div>
 		</div>
@@ -159,7 +159,7 @@
 
 	<section class="page" id="p-orders" hidden>
 		<h1>Buy Orders</h1>
-		<form class="box" id="order-form" onsubmit="return false">
+		<form class="box" id="order-form" onsubmit="return postOrder()">
 			<h3>Post a Buy Order</h3>
 			<div class="row">
 				<div><label>Item wanted</label><input name="t" required></div>
@@ -183,31 +183,31 @@
 						<td>Shampoo</td>
 						<td>₱10</td>
 						<td>100</td>
-						<td><button class="btn o">Sell now</button></td>
+						<td><button class="btn o" onclick="sellNow(this)">Sell now</button></td>
 					</tr>
 					<tr class="own">
 						<td>Wax</td>
 						<td>₱15</td>
 						<td>50</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 					<tr>
 						<td>Soap</td>
 						<td>₱5</td>
 						<td>200</td>
-						<td><button class="btn o">Sell now</button></td>
+						<td><button class="btn o" onclick="sellNow(this)">Sell now</button></td>
 					</tr>
 					<tr class="own">
 						<td>Conditioner</td>
 						<td>₱15</td>
 						<td>50</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 					<tr class="own new-row" hidden>
 						<td>Notebook</td>
 						<td>₱20</td>
 						<td>30</td>
-						<td><button class="btn g">Cancel</button></td>
+						<td><button class="btn g" onclick="cancel(this)">Cancel</button></td>
 					</tr>
 				</tbody>
 			</table>
@@ -216,7 +216,7 @@
 
 	<section class="page" id="p-sell" hidden>
 		<h1>Create a listing</h1>
-		<form class="box" id="sell-form" onsubmit="return false">
+		<form class="box" id="sell-form" onsubmit="return sell()">
 			<div class="two">
 				<div>
 					<label>Listing type</label>
