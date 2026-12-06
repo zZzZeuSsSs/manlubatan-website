@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Makes the web fit phone screens -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yuetian Trading Enterprise</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@400;600;700&display=swap">
+<!-- link the external CSS file -->
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body onload="showPage('home')">
 
+<!-- HEADER - logo and navigation menu -->
 <header>
 	<div class="bar">
 		<a class="logo" href="#home" onclick="showPage('home')">
@@ -25,6 +28,7 @@
 	</div>
 </header>
 
+<!-- MAIN - all pages live here -->
 <main>
 
 	<section class="page" id="p-home">
@@ -57,9 +61,9 @@
 				</div>
 			</div>
 			<div class="card">
-				<div class="tile"><img src="images/chess.png" alt="Wooden Chess Set"></div>
+				<div class="tile"><img src="images/chess.png" alt="Wooden Chess"></div>
 				<div class="card-body">
-					<h3>Wooden Chess Set</h3>
+					<h3>Wooden Chess</h3>
 					<p class="card-price">₱800</p>
 					<p class="timer" data-sec="300"></p>
 					<p class="mut">Your listing | Used</p>
@@ -246,7 +250,7 @@
 			<div class="box">
 				<h3>Messages Received</h3>
 				<div class="list-item"><b>Ana</b> <span class="mut">about Study Table Lamp</span><br>Hi! Is this still available?</div>
-				<div class="list-item"><b>Jun</b> <span class="mut">about Wooden Chess Set</span><br>Can you send more photos of the pieces?</div>
+				<div class="list-item"><b>Jun</b> <span class="mut">about Wooden Chess</span><br>Can you send more photos of the pieces?</div>
 			</div>
 			<div class="box"><h3>Messages Sent</h3><div id="d-sent"><p class="none mut">You have not sent any messages.</p></div></div>
 		</div>
@@ -255,7 +259,7 @@
 				<h3>My Listings</h3>
 				<div id="d-list">
 					<div class="list-item"><b>Study Table Lamp</b> <span class="mut">₱520 | Fixed price | New</span></div>
-					<div class="list-item"><b>Wooden Chess Set</b> <span class="mut">₱800 | Auction | Used</span></div>
+					<div class="list-item"><b>Wooden Chess</b> <span class="mut">₱800 | Auction | Used</span></div>
 					<div class="list-item" id="list-auc" hidden><b>Vintage Camera</b> <span class="mut">₱1,200 | Auction | Used</span></div>
 					<div class="list-item" id="list-fix" hidden><b>Leather Bag</b> <span class="mut">₱950 | Fixed price | New</span></div>
 				</div>
@@ -331,6 +335,7 @@
 
 </main>
 
+<!-- FOOTER - links to the information pages -->
 <footer>
 	<a href="#about" onclick="showPage('about')">About</a>
 	<a href="#faq" onclick="showPage('faq')">FAQ</a>
@@ -341,6 +346,7 @@
 	<p>© Yuetian Trading Enterprise | 2026</p>
 </footer>
 
+<!-- link the external JavaScript file -->
 <script src="js/script.js"></script>
 </body>
 </html>
