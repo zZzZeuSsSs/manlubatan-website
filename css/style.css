@@ -390,6 +390,7 @@ footer a {
 	margin: 0 8px;
 }
 
+/* Phone layout */
 @media (max-width: 700px) {
 	.bar, nav {
 		flex-wrap: wrap;
@@ -411,8 +412,50 @@ footer a {
 		width: 100%;
 	}
 
+	.page {
+		padding: 24px 5% 40px;
+	}
+
+	.hero {
+		padding: 50px 5% 40px;
+	}
+
+	#p-home > .section-header,
+	#p-home > .grid,
+	#p-home > .box {
+		margin-left: 5%;
+		margin-right: 5%;
+	}
+
+	footer {
+		padding: 14px 5%;
+	}
+
+	.grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
 	.card {
-		width: 46%;
+		width: calc(50% - 6px);
+		margin: 0;
+	}
+
+	.card .btn {
+		width: 100%;
+		margin: 4px 0;
+	}
+
+	.styled-table th,
+	.styled-table td {
+		padding: 8px 6px;
+		font-size: 14px;
+	}
+
+	.styled-table .btn {
+		width: 76px;
+		font-size: 12px;
 	}
 
 	.box {
